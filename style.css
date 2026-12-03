@@ -152,6 +152,17 @@ h2 {
   color: #6b7280;
 }
 
+.error-message {
+  color: #b91c1c;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
 .items-list {
   list-style: none;
   display: flex;

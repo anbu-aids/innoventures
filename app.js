@@ -146,14 +146,42 @@
   });
 
   var addForm = document.getElementById('add-form');
+  var addError = document.getElementById('add-error');
+
+  function isValidPositiveNumber(raw) {
+    if (!raw) return false;
+    return /^\d+(\.\d+)?$/.test(raw);
+  }
+
   addForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    addError.hidden = true;
+
     var name = document.getElementById('item-name').value.trim();
+    if (!name) {
+      addError.textContent = 'Item name is required.';
+      addError.hidden = false;
+      return;
+    }
+
+    var priceRaw = document.getElementById('item-price').value.trim();
+    if (!isValidPositiveNumber(priceRaw)) {
+      addError.textContent = 'Please enter a valid number.';
+      addError.hidden = false;
+      return;
+    }
+
+    var price = Number(priceRaw);
+    if (price <= 0) {
+      addError.textContent = 'Rental price must be greater than zero.';
+      addError.hidden = false;
+      return;
+    }
+
     var owner = document.getElementById('owner-name').value.trim() || 'Unknown';
     var contact = document.getElementById('owner-contact').value.trim() || 'Not given';
     var location = document.getElementById('item-location').value.trim() || 'Not given';
     var availability = document.getElementById('item-availability').value;
-    var price = Number(document.getElementById('item-price').value.trim()) || 0;
 
     var newItem = {
       id: String(Date.now()),
@@ -172,10 +200,28 @@
   });
 
   var calcForm = document.getElementById('calc-form');
+  var calcError = document.getElementById('calc-error');
+
   calcForm.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!selectedItem) return;
-    var days = Number(document.getElementById('rental-days').value.trim()) || 0;
+    calcError.hidden = true;
+    calcResult.hidden = true;
+
+    var daysRaw = document.getElementById('rental-days').value.trim();
+    if (!isValidPositiveNumber(daysRaw)) {
+      calcError.textContent = 'Please enter a valid number.';
+      calcError.hidden = false;
+      return;
+    }
+
+    var days = Number(daysRaw);
+    if (days <= 0) {
+      calcError.textContent = 'Rental duration must be at least 1 day.';
+      calcError.hidden = false;
+      return;
+    }
+
     var total = days * selectedItem.pricePerDay;
     document.getElementById('result-days').textContent = days + (days === 1 ? ' day' : ' days');
     document.getElementById('result-total').textContent = '₹' + total;

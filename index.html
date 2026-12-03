@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dailio</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="app-header">
@@ -42,6 +42,7 @@
           <label for="rental-days">Number of days</label>
           <input id="rental-days" type="text" inputmode="numeric" placeholder="e.g. 3">
         </div>
+        <p id="calc-error" class="error-message" hidden></p>
         <button type="submit" class="btn btn-primary btn-full">Calculate Cost</button>
       </form>
       <div id="calc-result" class="calc-result" hidden>
@@ -80,6 +81,7 @@
           <label for="item-price">Daily rental price (₹)</label>
           <input id="item-price" type="text" inputmode="decimal" placeholder="e.g. 20">
         </div>
+        <p id="add-error" class="error-message" hidden></p>
         <button type="submit" class="btn btn-primary btn-full">Add Item</button>
       </form>
     </section>
@@ -91,8 +93,8 @@
     </section>
   </main>
 
-  <footer id="version">Part 3</footer>
+  <footer id="version">Part 4</footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
