@@ -54,6 +54,24 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }
 
+  var selectedItem = null;
+  var calcSection = document.getElementById('calculator-section');
+  var calcResult = document.getElementById('calc-result');
+
+  function selectItem(item) {
+    selectedItem = item;
+    document.getElementById('calc-item-name').textContent = item.name;
+    document.getElementById('calc-owner').textContent = item.owner;
+    document.getElementById('calc-contact').textContent = item.contact;
+    document.getElementById('calc-location').textContent = item.location;
+    document.getElementById('calc-availability').textContent = item.availability;
+    document.getElementById('calc-price').textContent = '₹' + item.pricePerDay + '/day';
+    document.getElementById('rental-days').value = '';
+    calcResult.hidden = true;
+    calcSection.hidden = false;
+    calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderItems(items) {
     var listEl = document.getElementById('items-list');
     var emptyEl = document.getElementById('empty-message');
@@ -81,13 +99,19 @@
           '<span class="item-owner"></span>' +
           '<span class="item-location"></span>' +
         '</div>' +
-        '<span class="badge ' + badgeClass + '"></span>';
+        '<div class="item-actions">' +
+          '<span class="badge ' + badgeClass + '"></span>' +
+          '<button type="button" class="btn btn-secondary select-btn">Select</button>' +
+        '</div>';
 
       li.querySelector('.item-name').textContent = item.name;
       li.querySelector('.item-price').textContent = '₹' + item.pricePerDay + '/day';
       li.querySelector('.item-owner').textContent = 'Owner: ' + item.owner + ' (' + item.contact + ')';
       li.querySelector('.item-location').textContent = 'Location: ' + item.location;
       li.querySelector('.badge').textContent = item.availability;
+      li.querySelector('.select-btn').addEventListener('click', function () {
+        selectItem(item);
+      });
 
       listEl.appendChild(li);
     });
@@ -145,5 +169,16 @@
     saveItems(allItems);
     renderItems(allItems);
     addForm.reset();
+  });
+
+  var calcForm = document.getElementById('calc-form');
+  calcForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!selectedItem) return;
+    var days = Number(document.getElementById('rental-days').value.trim()) || 0;
+    var total = days * selectedItem.pricePerDay;
+    document.getElementById('result-days').textContent = days + (days === 1 ? ' day' : ' days');
+    document.getElementById('result-total').textContent = '₹' + total;
+    calcResult.hidden = false;
   });
 })();

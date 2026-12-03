@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dailio</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="app-header">
@@ -25,6 +25,29 @@
           <button type="button" id="clear-search-btn" class="btn btn-secondary">Show all</button>
         </div>
       </form>
+    </section>
+
+    <section id="calculator-section" class="card calculator-card" aria-labelledby="calc-heading" hidden>
+      <h2 id="calc-heading">Rental cost calculator</h2>
+      <div id="selected-item-details" class="selected-details">
+        <p><strong>Item:</strong> <span id="calc-item-name"></span></p>
+        <p><strong>Owner:</strong> <span id="calc-owner"></span></p>
+        <p><strong>Contact:</strong> <span id="calc-contact"></span></p>
+        <p><strong>Location:</strong> <span id="calc-location"></span></p>
+        <p><strong>Availability:</strong> <span id="calc-availability"></span></p>
+        <p><strong>Rental price:</strong> <span id="calc-price"></span></p>
+      </div>
+      <form id="calc-form" class="calc-form" novalidate>
+        <div class="field">
+          <label for="rental-days">Number of days</label>
+          <input id="rental-days" type="text" inputmode="numeric" placeholder="e.g. 3">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Calculate Cost</button>
+      </form>
+      <div id="calc-result" class="calc-result" hidden>
+        <p><strong>Duration:</strong> <span id="result-days"></span></p>
+        <p class="total-line"><strong>Total rental cost:</strong> <span id="result-total"></span></p>
+      </div>
     </section>
 
     <section class="card" aria-labelledby="add-heading">
@@ -68,8 +91,8 @@
     </section>
   </main>
 
-  <footer id="version">Part 2</footer>
+  <footer id="version">Part 3</footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
