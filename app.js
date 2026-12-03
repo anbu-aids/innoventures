@@ -41,18 +41,30 @@
     var raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ITEMS));
-      return DEFAULT_ITEMS;
+      return DEFAULT_ITEMS.slice();
     }
     try {
       return JSON.parse(raw);
     } catch (e) {
-      return DEFAULT_ITEMS;
+      return DEFAULT_ITEMS.slice();
     }
+  }
+
+  function saveItems(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }
 
   function renderItems(items) {
     var listEl = document.getElementById('items-list');
+    var emptyEl = document.getElementById('empty-message');
     listEl.innerHTML = '';
+
+    if (items.length === 0) {
+      emptyEl.hidden = false;
+      return;
+    }
+
+    emptyEl.hidden = true;
 
     items.forEach(function (item) {
       var li = document.createElement('li');
@@ -81,6 +93,57 @@
     });
   }
 
-  var items = loadItems();
-  renderItems(items);
+  var allItems = loadItems();
+  renderItems(allItems);
+
+  var searchForm = document.getElementById('search-form');
+  var searchInput = document.getElementById('search-query');
+  var clearSearchBtn = document.getElementById('clear-search-btn');
+
+  searchForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var query = searchInput.value.trim().toLowerCase();
+    if (!query) {
+      renderItems(allItems);
+      return;
+    }
+    var filtered = allItems.filter(function (item) {
+      return (
+        item.name.toLowerCase().indexOf(query) !== -1 ||
+        item.location.toLowerCase().indexOf(query) !== -1
+      );
+    });
+    renderItems(filtered);
+  });
+
+  clearSearchBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    renderItems(allItems);
+  });
+
+  var addForm = document.getElementById('add-form');
+  addForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('item-name').value.trim();
+    var owner = document.getElementById('owner-name').value.trim() || 'Unknown';
+    var contact = document.getElementById('owner-contact').value.trim() || 'Not given';
+    var location = document.getElementById('item-location').value.trim() || 'Not given';
+    var availability = document.getElementById('item-availability').value;
+    var price = Number(document.getElementById('item-price').value.trim()) || 0;
+
+    var newItem = {
+      id: String(Date.now()),
+      name: name,
+      owner: owner,
+      contact: contact,
+      location: location,
+      availability: availability,
+      pricePerDay: price
+    };
+
+    allItems.unshift(newItem);
+    saveItems(allItems);
+    renderItems(allItems);
+    addForm.reset();
+  });
 })();

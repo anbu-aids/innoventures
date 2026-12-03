@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dailio</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="app-header">
@@ -13,14 +13,63 @@
   </header>
 
   <main class="container">
+    <section class="card" aria-labelledby="search-heading">
+      <h2 id="search-heading">Search items</h2>
+      <form id="search-form" class="search-form">
+        <div class="field">
+          <label for="search-query">Item name or location</label>
+          <input id="search-query" type="text" placeholder="e.g. Calculator or Library">
+        </div>
+        <div class="button-row">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="clear-search-btn" class="btn btn-secondary">Show all</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add an item</h2>
+      <form id="add-form" class="add-form" novalidate>
+        <div class="field">
+          <label for="item-name">Item name</label>
+          <input id="item-name" type="text" placeholder="e.g. Calculator">
+        </div>
+        <div class="field">
+          <label for="owner-name">Owner name</label>
+          <input id="owner-name" type="text" placeholder="e.g. Priya">
+        </div>
+        <div class="field">
+          <label for="owner-contact">Contact information</label>
+          <input id="owner-contact" type="text" placeholder="e.g. 9876543210">
+        </div>
+        <div class="field">
+          <label for="item-location">Location</label>
+          <input id="item-location" type="text" placeholder="e.g. Hostel Block A">
+        </div>
+        <div class="field">
+          <label for="item-availability">Availability</label>
+          <select id="item-availability">
+            <option value="Available">Available</option>
+            <option value="Not available">Not available</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="item-price">Daily rental price (₹)</label>
+          <input id="item-price" type="text" inputmode="decimal" placeholder="e.g. 20">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Add Item</button>
+      </form>
+    </section>
+
     <section aria-labelledby="items-heading">
       <h2 id="items-heading">Available items</h2>
+      <p id="empty-message" class="empty-message" hidden>No items found.</p>
       <ul id="items-list" class="items-list"></ul>
     </section>
   </main>
 
-  <footer id="version">Part 1</footer>
+  <footer id="version">Part 2</footer>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
